@@ -118,7 +118,7 @@
   /* 文件名标签文字色 */
   --code-filename-text: #637777;
   /* 文件名标签绿点色 */
-  --code-filename-dot: #22c55e;
+  --code-filename-dot: rgb(217, 119, 87);
   /* 代码高亮行背景色 */
   --code-highlight-bg: #94a3b833;
   /* diff 新增行背景色 */

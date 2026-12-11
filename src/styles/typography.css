@@ -191,14 +191,13 @@
       padding: 0;
     }
     .astro-code code {
-      @apply flex-[1_0_100%] bg-inherit overflow-x-auto;
+      @apply flex-[1_0_100%] bg-transparent overflow-x-auto;
       padding: 1.25rem 1rem;
-      /* 隐藏代码块横向滚动条，保留滚动能力 */
-      scrollbar-width: none;          /* Firefox */
-      -ms-overflow-style: none;       /* 旧版 Edge / IE */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
     .astro-code code::-webkit-scrollbar {
-      display: none;                  /* WebKit / Blink */
+      display: none;
     }
 
     /*
@@ -247,6 +246,14 @@
       @apply mx-auto;
       margin-top: 0;
       margin-bottom: 0;
+    }
+
+    img[role="button"] {
+      @apply cursor-zoom-in;
+
+      &:focus-visible {
+        @apply outline-2 outline-offset-2 outline-dashed;
+      }
     }
 
     figcaption {
@@ -335,7 +342,7 @@
     @apply !bg-code-copy-bg !border-0;
     display: none;
   }
-  
+
   /* 代码块文件名标签的边框 */
   .astro-code span.absolute {
     @apply border border-code-block-border rounded-t-lg;
