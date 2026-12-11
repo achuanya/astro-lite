@@ -1,7 +1,0 @@
-{
-  "github.copilot.chat.commitMessageGeneration.instructions": [
-    {
-      "file": ".github/git-commit-message.md"
-    }
-  ]
-}
