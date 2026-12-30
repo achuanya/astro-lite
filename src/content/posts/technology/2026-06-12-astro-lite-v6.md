@@ -251,7 +251,7 @@ import Chart from "@/components/Chart.astro";
 
 代码高亮基于 Shiki，亮色主题为 `min-light`，暗色主题为 `night-owl`，随全站主题自动切换
 
-**文件名标签**：在代码围栏的 info string 中加上 `file="文件名"`，即可在代码块顶部渲染带绿点的文件名徽标（由自定义的 `transformerFileName` 实现，样式为 `v2`）：
+**文件名标签**：在代码围栏的 info string 中加上 `file="文件名"`，即可在代码块左上角渲染紧贴代码块、向上凸出的文件名标签（由自定义的 `transformerFileName` 实现，样式为 `v2`）：
 
 ````markdown
 ```typescript file="astro-paper.config.ts"

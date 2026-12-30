@@ -3,18 +3,16 @@
  *
  * This transformer looks for the `file="filename"` meta attribute in code blocks
  * and creates a styled label showing the filename. It supports two different
- * styling options and can optionally hide the green dot indicator.
+ * styling options.
  *
  * @param {Object} options - Configuration options for the transformer
  * @param {string} [options.style="v2"] - The styling variant to use
  *   - `"v1"`: Tab-style with rounded top corners, positioned at top-left
- *   - `"v2"`: Badge-style with border, positioned at top-left with offset
- * @param {boolean} [options.hideDot=false] - Whether to hide the green dot indicator
+ *   - `"v2"`: Tab-style without border/radius, flush to the code block's
+ *     top-left corner and protruding upward, sharing the block's background
+ *     and left rule
  */
-export const transformerFileName = ({
-  style = "v2",
-  hideDot = false,
-} = {}) => ({
+export const transformerFileName = ({ style = "v2" } = {}) => ({
   root(hast) {
     hast.children = hast.children.map(child => {
       if (child?.type === "element" && child.tagName === "pre") {
@@ -68,25 +66,25 @@ export const transformerFileName = ({
 
     if (!file) return;
 
-    // Add additional margin to code block
+    // Add additional margin to code block（为向上凸出的文件名标签留出空间）
     this.addClassToHast(
       node,
-      `mt-8 ${style === "v1" ? "rounded-tl-none" : ""}`
+      `mt-10 ${style === "v1" ? "rounded-tl-none" : ""}`
     );
 
     // Add file name to code block
+    // v2：标签紧贴代码块左上角、向上凸出（bottom-full），无自身边框和圆角，
+    //     背景与左侧竖线沿用代码块的 token，与代码块视觉上连为一体。
+    //     -left-[2px] / border-l-[2px] 需与 typography.css 中 pre 的左侧竖线宽度保持一致。
     node.children.push({
       type: "element",
       tagName: "span",
       properties: {
         class: [
-          "absolute py-1 text-code-filename-text text-xs font-medium leading-4",
-          hideDot
-            ? "px-2"
-            : "pl-4 pr-2 before:inline-block before:size-1 before:bg-code-filename-dot before:rounded-full before:absolute before:top-[45%] before:left-2",
+          "absolute px-3 py-1.5 text-code-filename-text text-xs font-medium leading-4",
           style === "v1"
             ? "left-0 -top-6 rounded-t-md border border-b-0 bg-muted/50"
-            : "left-2 top-(--file-name-offset) border rounded-md bg-background",
+            : "bottom-full -left-[2px] bg-code-block-bg border-l-[2px] border-l-code-block-border",
         ],
       },
       children: [

@@ -182,13 +182,13 @@
     }
 
     /*
-     * Code blocks — 无外框，仅在左侧以一条 3px 竖线标示代码区域，
+     * Code blocks — 无外框，仅在左侧以一条 2px 竖线标示代码区域，
      * 右侧不封口。rounded-none 需显式声明，否则会回落到
      * @tailwindcss/typography 对 pre 的默认圆角。
      * 竖线颜色 / 背景色由 .astro-code 规则及主题 token 控制。
      */
     pre {
-      @apply rounded-none border-l-[3px] border-l-code-block-border;
+      @apply rounded-none border-l-[2px] border-l-code-block-border;
       padding: 0;
     }
     /* 左侧内边距略大于右侧，避免代码紧贴竖线；同时给 diff 的 +/- 标记留出空间 */
@@ -345,10 +345,8 @@
     display: none;
   }
 
-  /* 代码块文件名标签的边框 */
-  .astro-code span.absolute {
-    @apply border border-code-block-border rounded-t-lg;
-  }
+  /* 文件名标签的定位与外观由 src/utils/transformers/fileName.js 的 class 控制；
+     此处不再覆盖——utilities 层始终优先于 @layer base，覆盖需借助 !important。 */
 
   /* Shiki transformer visual styles — diff, highlight, error */
   .astro-code {
