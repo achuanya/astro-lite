@@ -182,17 +182,19 @@
     }
 
     /*
-     * Code blocks — Typora uses generous top padding for a language
-     * label area. We add consistent padding + rounded corners.
-     * Border/shiki colors are handled by .astro-code rule below.
+     * Code blocks — 无外框，仅在左侧以一条 3px 竖线标示代码区域，
+     * 右侧不封口。rounded-none 需显式声明，否则会回落到
+     * @tailwindcss/typography 对 pre 的默认圆角。
+     * 竖线颜色 / 背景色由 .astro-code 规则及主题 token 控制。
      */
     pre {
-      @apply rounded-lg border border-code-block-border;
+      @apply rounded-none border-l-[3px] border-l-code-block-border;
       padding: 0;
     }
+    /* 左侧内边距略大于右侧，避免代码紧贴竖线；同时给 diff 的 +/- 标记留出空间 */
     .astro-code code {
       @apply flex-[1_0_100%] bg-transparent overflow-x-auto;
-      padding: 1.25rem 1rem;
+      padding: 1.25rem 1rem 1.25rem 1.25rem;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }

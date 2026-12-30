@@ -110,9 +110,9 @@
   /* 代码块边框色 */
   --code-block-border: #e5e5e6;
   /* 代码块背景色（不透明，避免与文件名标签叠加产生色差） */
-  --code-block-bg: #fafafb;
-  /* 行内代码背景色 */
-  --code-inline-bg: var(--code-block-bg);
+  --code-block-bg: #f6f6f7;
+  /* 行内代码背景色（固定值，与代码块背景解耦，调整代码块底色不影响行内代码） */
+  --code-inline-bg: #fafafb;
   /* 复制按钮背景色 */
   --code-copy-bg: var(--code-block-bg);
   /* 文件名标签文字色 */
